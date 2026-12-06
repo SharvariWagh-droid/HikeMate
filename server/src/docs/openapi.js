@@ -482,10 +482,11 @@ export const openApiSpec = {
       },
       HikeUpdate: {
         type: 'object',
+        description: 'Send only the fields to change. null clears rating or durationMin.',
         properties: {
           completedOn: { type: 'string', format: 'date' },
-          rating: { type: 'integer', minimum: 1, maximum: 5 },
-          durationMin: { type: 'integer', minimum: 1 },
+          rating: { type: 'integer', minimum: 1, maximum: 5, nullable: true },
+          durationMin: { type: 'integer', minimum: 1, nullable: true },
           notes: { type: 'string', maxLength: 1000 },
         },
       },

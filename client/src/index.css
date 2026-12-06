@@ -7,10 +7,13 @@
 
 @layer base {
   html {
-    @apply bg-sand-50 text-forest-950 antialiased dark:bg-forest-950 dark:text-sand-100;
+    @apply bg-sand-50 text-forest-950 antialiased;
     color-scheme: light;
   }
+  /* The .dark class sits on <html> itself, so a dark: variant here would never match
+     (it means "inside .dark"). Style html.dark directly instead. */
   html.dark {
+    @apply bg-forest-950 text-sand-100;
     color-scheme: dark;
   }
   h1,

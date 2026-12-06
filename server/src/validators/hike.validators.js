@@ -25,7 +25,12 @@ const hikeFields = {
 
 export const createHikeBody = z.strictObject({ trailId: objectId, ...hikeFields });
 
+// On update, null removes an optional value (for example clearing the rating).
 export const updateHikeBody = z
-  .strictObject(hikeFields)
+  .strictObject({
+    ...hikeFields,
+    rating: hikeFields.rating.unwrap().nullable(),
+    durationMin: hikeFields.durationMin.unwrap().nullable(),
+  })
   .partial()
   .refine((b) => Object.keys(b).length > 0, { message: 'Nothing to update' });

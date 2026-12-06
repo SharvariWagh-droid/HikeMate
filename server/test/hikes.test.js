@@ -56,6 +56,22 @@ describe('hikes API', () => {
     assert.equal(after.body.data.length, 0);
   });
 
+  it('clears the rating and duration when they are sent as null', async () => {
+    const created = await logHike(asAlice, {
+      trailId: String(kalsubai._id),
+      completedOn: '2026-11-02',
+      rating: 5,
+      durationMin: 360,
+    });
+    const updated = await request(app)
+      .patch(`/api/v1/hikes/${created.body.data._id}`)
+      .set(asAlice)
+      .send({ rating: null, durationMin: null });
+    assert.equal(updated.status, 200);
+    assert.equal(updated.body.data.rating, undefined);
+    assert.equal(updated.body.data.durationMin, undefined);
+  });
+
   it('lists hikes newest first', async () => {
     await logHike(asAlice, { trailId: String(kalsubai._id), completedOn: '2026-01-10' });
     await logHike(asAlice, { trailId: String(lohagad._id), completedOn: '2026-06-10' });

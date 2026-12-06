@@ -16,7 +16,9 @@ import Skeleton from '../components/ui/Skeleton.jsx';
 import { ErrorState } from '../components/ui/States.jsx';
 import { difficultyTone } from '../components/ui/difficulty.js';
 import ForecastPanel from '../components/ForecastPanel.jsx';
+import ReviewForm from '../components/ReviewForm.jsx';
 import ReviewList from '../components/ReviewList.jsx';
+import TrailActions from '../components/TrailActions.jsx';
 import StarRating from '../components/StarRating.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 import { useTrail } from '../hooks/useTrails.js';
@@ -89,6 +91,9 @@ export default function TrailDetailPage() {
         <p className="mt-2 flex items-center gap-1 text-forest-700 dark:text-sand-300">
           <MapPin className="h-4 w-4" aria-hidden="true" /> {trail.region}, {trail.state}
         </p>
+        <div className="mt-6">
+          <TrailActions trail={trail} />
+        </div>
       </header>
 
       <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -149,7 +154,9 @@ export default function TrailDetailPage() {
       </section>
 
       <div className="mt-12">
-        <ReviewList slug={trail.slug} />
+        <ReviewList slug={trail.slug}>
+          <ReviewForm slug={trail.slug} />
+        </ReviewList>
       </div>
     </article>
   );

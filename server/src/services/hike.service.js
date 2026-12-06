@@ -18,10 +18,21 @@ export async function createHike(uid, { trailId, ...fields }) {
 }
 
 export async function updateHike(uid, id, fields) {
-  const hike = await Hike.findOneAndUpdate({ _id: id, uid }, fields, {
-    returnDocument: 'after',
-    runValidators: true,
-  }).populate('trail', TRAIL_FIELDS);
+  // Fields sent as null are removed from the document; the rest are set.
+  const $set = {};
+  const $unset = {};
+  for (const [key, value] of Object.entries(fields)) {
+    if (value === null) $unset[key] = '';
+    else $set[key] = value;
+  }
+  const hike = await Hike.findOneAndUpdate(
+    { _id: id, uid },
+    { $set, $unset },
+    {
+      returnDocument: 'after',
+      runValidators: true,
+    },
+  ).populate('trail', TRAIL_FIELDS);
   // Someone else's hike looks exactly like a missing one: we do not reveal that it exists.
   if (!hike) throw AppError.notFound('Hike not found');
   return hike;

@@ -26,17 +26,20 @@ The product name is **HikeMate** everywhere (titles, navbar, docs, package names
 
 ## Commands (run from the repo root)
 
-| Command                             | What it does                                               |
-| ----------------------------------- | ---------------------------------------------------------- |
-| `npm install`                       | Install both workspaces                                    |
-| `npm run dev`                       | API on :4000 and client on :5173 (Vite proxies `/api`)     |
-| `npm run lint`                      | ESLint for the whole repo                                  |
-| `npm run format`                    | Prettier write (`format:check` in CI)                      |
-| `npm test`                          | Server tests, then client tests                            |
-| `npm run build`                     | Production build of the client                             |
-| `npm run e2e`                       | Playwright browser smoke test (starts API + client itself) |
-| `npm run seed -w server`            | Insert/update the trail dataset (idempotent)               |
-| `npm run check:elevation -w server` | Compare seed coordinates with Open-Meteo elevation         |
+| Command          | What it does                                               |
+| ---------------- | ---------------------------------------------------------- |
+| `npm install`    | Install both workspaces                                    |
+| `npm run dev`    | API on :4000 and client on :5173 (Vite proxies `/api`)     |
+| `npm run lint`   | ESLint for the whole repo                                  |
+| `npm run format` | Prettier write (`format:check` in CI)                      |
+| `npm test`       | Server tests, then client tests                            |
+| `npm run build`  | Production build of the client                             |
+| `npm run e2e`    | Playwright browser smoke test (starts API + client itself) |
+
+`e2e/signed-in.spec.js` runs only with `E2E_EMAIL` and `E2E_PASSWORD` set (a throwaway Firebase
+email/password user against the dev servers); it cleans up with Delete my data. Skipped in CI.
+| `npm run seed -w server` | Insert/update the trail dataset (idempotent) |
+| `npm run check:elevation -w server` | Compare seed coordinates with Open-Meteo elevation |
 
 `MONGODB_URI=memory` runs an in-memory MongoDB, so no database install is needed for local dev.
 Docker users can run `docker compose up -d` and use `mongodb://localhost:27017/hikemate`.

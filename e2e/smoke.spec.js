@@ -60,6 +60,8 @@ test('dark mode is remembered after a reload', async ({ page }) => {
   await expect(page.locator('html')).toHaveClass(/dark/);
   await page.reload();
   await expect(page.locator('html')).toHaveClass(/dark/);
+  // The class alone is not enough: the page background itself must turn dark (forest-950).
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(12, 29, 20)');
   await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible();
   await page.screenshot({ path: 'test-results/home-dark.png' });
   expect(errors).toEqual([]);
