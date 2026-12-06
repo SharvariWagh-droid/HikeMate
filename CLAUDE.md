@@ -53,6 +53,8 @@ server/src/
   middleware/   auth, validation, error handling
   validators/   zod schemas for request input
   utils/        small shared helpers (AppError, logger)
+  data/         curated trail dataset (approximate numbers)
+server/scripts/ seed and elevation-check scripts
 server/test/    one *.test.js per feature
 client/src/
   components/   reusable UI (ui/ holds the button/input/card/badge set)

@@ -11,6 +11,8 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "check:elevation": "node scripts/checkElevation.js",
     "test": "node --import ./test/setup.js --test --test-concurrency=1"
   },
   "dependencies": {

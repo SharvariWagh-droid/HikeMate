@@ -6,6 +6,7 @@ import { pinoHttp } from 'pino-http';
 import { env } from './config/env.js';
 import { logger } from './utils/logger.js';
 import healthRoutes from './routes/health.routes.js';
+import trailRoutes from './routes/trail.routes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 // Builds the Express app without starting it, so tests can use it with supertest.
@@ -33,6 +34,7 @@ export function createApp() {
       message: { error: { code: 'RATE_LIMITED', message: 'Too many requests, slow down' } },
     }),
   );
+  app.use('/api/v1/trails', trailRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
