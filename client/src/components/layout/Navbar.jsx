@@ -32,7 +32,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-[1000] border-b border-sand-200/80 bg-sand-50/90 backdrop-blur dark:border-forest-800 dark:bg-forest-950/90">
+    <header className="sticky top-0 z-[1100] border-b border-sand-200/80 bg-sand-50/90 backdrop-blur dark:border-forest-800 dark:bg-forest-950/90">
       <nav
         aria-label="Main"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
