@@ -23,7 +23,7 @@ import TrailPhoto, { PhotoCredit } from '../components/TrailPhoto.jsx';
 import StarRating from '../components/StarRating.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 import { useTrail } from '../hooks/useTrails.js';
-import { formatHours, formatKm, formatMeters } from '../lib/format.js';
+import { formatDuration, formatHours, formatKm, formatMeters } from '../lib/format.js';
 
 const TrailMap = lazy(() => import('../components/TrailMap.jsx'));
 
@@ -119,7 +119,15 @@ export default function TrailDetailPage() {
         <Stat icon={Route} label="Distance (round trip)" value={formatKm(trail.distanceKm)} />
         <Stat icon={TrendingUp} label="Elevation gain" value={formatMeters(trail.elevationGainM)} />
         <Stat icon={Mountain} label="Peak" value={formatMeters(trail.peakElevationM)} />
-        <Stat icon={Clock} label="Typical time" value={formatHours(trail.durationHours)} />
+        <Stat
+          icon={Clock}
+          label="Typical time"
+          value={
+            trail.days
+              ? `${formatDuration(trail)} (${formatHours(trail.durationHours)} walking)`
+              : formatDuration(trail)
+          }
+        />
         <Stat icon={CalendarDays} label="Best season" value={trail.bestSeason.join(', ')} />
       </dl>
       {trail.dataQuality === 'approximate' && (

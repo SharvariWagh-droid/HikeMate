@@ -5,8 +5,8 @@ export async function list(req, res) {
   res.json(await trailService.listTrails(req.validated.query));
 }
 
-export async function regions(_req, res) {
-  res.json({ data: await trailService.listRegions() });
+export async function states(_req, res) {
+  res.json({ data: await trailService.listStates() });
 }
 
 export async function getOne(req, res) {

@@ -20,6 +20,8 @@ const trailSchema = new mongoose.Schema(
     peakElevationM: { type: Number, required: true, min: 0 },
     difficulty: { type: String, required: true, enum: DIFFICULTIES },
     durationHours: { type: Number, required: true, min: 0 },
+    // Usual number of days for multi-day treks; left out for day hikes.
+    days: { type: Number, min: 2 },
     bestSeason: { type: [String], enum: SEASONS, default: [] },
     description: { type: String, required: true },
     highlights: { type: [String], default: [] },
@@ -45,7 +47,7 @@ const trailSchema = new mongoose.Schema(
 
 // Indexes match the Explore page filters and sorts.
 trailSchema.index({ difficulty: 1, distanceKm: 1 });
-trailSchema.index({ region: 1 });
+trailSchema.index({ state: 1 });
 trailSchema.index({ bestSeason: 1 });
 trailSchema.index({ ratingAvg: -1 });
 

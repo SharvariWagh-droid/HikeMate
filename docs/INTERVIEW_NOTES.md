@@ -5,7 +5,7 @@ each decision. Every point can be shown in the code.
 
 ## The 30-second pitch
 
-HikeMate is a full-stack trail explorer for the Western Ghats. You can browse 28 treks,
+HikeMate is a full-stack trail explorer for India. You can browse 49 treks in 12 states,
 see a 7-day forecast scored for hiking, and once signed in, log hikes and track progress
 on a dashboard. It is a React + Vite client and an Express + MongoDB API, with Firebase for
 sign-in, tested at three levels (API, components, real browser) and checked in CI.
@@ -53,7 +53,11 @@ Firebase.
 2020, and making numbers up would be dishonest, so every trail is marked
 `dataQuality: "approximate"` and the UI says so. A script compares each summit coordinate
 with Open-Meteo's elevation data; it caught 9 pins in the wrong place, which I fixed, and 3
-trails I removed because I could not place them reliably.
+trails I removed because I could not place them reliably. When the dataset grew to all of
+India it flagged 10 more pins; I corrected them with OpenStreetMap's named peaks, lakes and
+passes. Two stay as documented exceptions (Roopkund, a small lake in a steep bowl, and
+Kheerganga, a slope meadow) where OpenStreetMap confirms the spot but the ~90 m elevation
+model reads low.
 
 **How does the hike-ability score work?** Every day starts at 100 and loses points: rain
 chance × 0.4, extra for heavy rain totals, strong gusts, heat above 32 °C, cold below 5 °C,
@@ -107,5 +111,5 @@ caught it in a screenshot review and added a test that checks the computed backg
 - Ratings are denormalised onto trails (`ratingAvg`, `ratingCount`) for fast sorting and
   recomputed on each review change; at high volume this would move to a queue.
 - The yearly goal lives in localStorage; a `users` collection would sync it across devices.
-- Full-text search uses an escaped, case-insensitive regex, which is fine for 28 trails; a text index
+- Full-text search uses an escaped, case-insensitive regex, which is fine for 49 trails; a text index
   or Atlas Search would be next.

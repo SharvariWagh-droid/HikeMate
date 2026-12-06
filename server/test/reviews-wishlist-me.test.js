@@ -176,7 +176,7 @@ describe('OpenAPI docs', () => {
     const expected = [
       'GET /api/health',
       'GET /api/v1/trails',
-      'GET /api/v1/trails/regions',
+      'GET /api/v1/trails/states',
       'GET /api/v1/trails/{idOrSlug}',
       'GET /api/v1/trails/{idOrSlug}/weather',
       'GET /api/v1/trails/{idOrSlug}/reviews',

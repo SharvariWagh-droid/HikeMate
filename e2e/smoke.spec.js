@@ -18,12 +18,13 @@ test('landing page shows the hero, steps, featured trails and credits', async ({
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Find your trail/);
   await expect(page.getByRole('heading', { name: 'How HikeMate works' })).toBeVisible();
   // Featured trails come from the real API.
+  await expect(page.getByRole('heading', { name: 'Kedarkantha' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Kalsubai Peak' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Harishchandragad' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Rajmachi' })).toBeVisible();
-  await expect(page.getByText(/28 curated treks/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sandakphu' })).toBeVisible();
+  await expect(page.getByText(/49 curated treks/)).toBeVisible();
+  // Required credits stay in the footer as one short line.
   await expect(page.getByRole('link', { name: 'Open-Meteo' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'OpenStreetMap' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Photo credits' })).toBeVisible();
   await page.screenshot({ path: 'test-results/home-desktop.png', fullPage: true });
   expect(errors).toEqual([]);
 });

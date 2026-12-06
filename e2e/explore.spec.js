@@ -11,8 +11,8 @@ test('explore: search, filter, paginate and switch to the map', async ({ page })
   const errors = trackErrors(page);
   await page.goto('/explore');
   await expect(page.getByRole('heading', { name: 'Explore trails' })).toBeVisible();
-  await expect(page.getByText('28 trails found')).toBeVisible();
-  await expect(page.getByRole('navigation', { name: 'Pagination' })).toContainText('Page 1 of 4');
+  await expect(page.getByText('49 trails found')).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Pagination' })).toContainText('Page 1 of 6');
   await page.screenshot({ path: 'test-results/explore-list.png', fullPage: true });
 
   await page.getByRole('button', { name: 'Next' }).click();
@@ -21,16 +21,16 @@ test('explore: search, filter, paginate and switch to the map', async ({ page })
   await page.getByRole('button', { name: 'Hard', exact: true }).click();
   await expect(page).toHaveURL(/difficulty=Hard/);
   await expect(page).not.toHaveURL(/page=2/);
-  await expect(page.getByText(/^\d+ trails? found$/)).not.toHaveText('28 trails found');
+  await expect(page.getByText(/^\d+ trails? found$/)).not.toHaveText('49 trails found');
 
   await page.getByLabel('Search trails').fill('zzzz-no-match');
   await expect(page.getByRole('heading', { name: 'No trails match these filters' })).toBeVisible();
   await page.getByRole('button', { name: 'Clear filters' }).first().click();
-  await expect(page.getByText('28 trails found')).toBeVisible();
+  await expect(page.getByText('49 trails found')).toBeVisible();
 
   await page.getByRole('button', { name: 'Map' }).click();
   await expect(page).toHaveURL(/view=map/);
-  await expect(page.locator('.leaflet-marker-icon')).toHaveCount(28);
+  await expect(page.locator('.leaflet-marker-icon')).toHaveCount(49);
   // Pins are keyboard accessible: focus one and press Enter to open its popup.
   await page.locator('.leaflet-marker-icon[title="Kalsubai Peak"]').focus();
   await page.keyboard.press('Enter');

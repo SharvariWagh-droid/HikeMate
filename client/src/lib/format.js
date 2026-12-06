@@ -8,6 +8,11 @@ export function formatHours(hours) {
   return `${numberFormat.format(hours)} h`;
 }
 
+// Day hikes show walking hours; multi-day treks show the usual number of days.
+export function formatDuration({ durationHours, days }) {
+  return days ? `${days} days` : formatHours(durationHours);
+}
+
 export function formatMinutes(minutes) {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;

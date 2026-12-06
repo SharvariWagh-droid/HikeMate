@@ -25,13 +25,13 @@ export const listTrailsQuery = z
   .object({
     q: z.string().trim().max(60).optional(),
     difficulty: csvOf(DIFFICULTIES).optional(),
-    region: z.string().trim().max(60).optional(),
+    state: z.string().trim().max(60).optional(),
     season: z.enum(SEASONS).optional(),
     minKm: z.coerce.number().min(0).max(200).optional(),
     maxKm: z.coerce.number().min(0).max(200).optional(),
     sort: z.enum(Object.keys(SORTS)).default('name'),
     page: z.coerce.number().int().min(1).default(1),
-    limit: z.coerce.number().int().min(1).max(50).default(12),
+    limit: z.coerce.number().int().min(1).max(100).default(12),
   })
   .refine((q) => q.minKm === undefined || q.maxKm === undefined || q.minKm <= q.maxKm, {
     message: 'minKm must not be greater than maxKm',

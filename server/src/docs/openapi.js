@@ -66,7 +66,12 @@ export const openApiSpec = {
             schema: { type: 'string' },
             description: 'Comma list of Easy, Moderate, Hard',
           },
-          { name: 'region', in: 'query', schema: { type: 'string' } },
+          {
+            name: 'state',
+            in: 'query',
+            schema: { type: 'string' },
+            description: 'Exact state name, e.g. Uttarakhand',
+          },
           {
             name: 'season',
             in: 'query',
@@ -87,7 +92,7 @@ export const openApiSpec = {
           {
             name: 'limit',
             in: 'query',
-            schema: { type: 'integer', minimum: 1, maximum: 50, default: 12 },
+            schema: { type: 'integer', minimum: 1, maximum: 100, default: 12 },
           },
         ],
         responses: {
@@ -105,13 +110,13 @@ export const openApiSpec = {
         },
       },
     },
-    '/api/v1/trails/regions': {
+    '/api/v1/trails/states': {
       get: {
         tags: ['Trails'],
-        summary: 'All regions, for the region filter',
+        summary: 'All states that have trails, for the state filter',
         responses: {
           200: {
-            description: 'Region names',
+            description: 'State names',
             content: json(dataOf({ type: 'array', items: { type: 'string' } })),
           },
         },
@@ -392,7 +397,8 @@ export const openApiSpec = {
           elevationGainM: { type: 'number' },
           peakElevationM: { type: 'number' },
           difficulty: { type: 'string', enum: ['Easy', 'Moderate', 'Hard'] },
-          durationHours: { type: 'number' },
+          durationHours: { type: 'number', description: 'Walking time' },
+          days: { type: 'integer', description: 'Usual days, for multi-day treks only' },
           bestSeason: {
             type: 'array',
             items: { type: 'string', enum: ['Monsoon', 'Winter', 'Summer'] },

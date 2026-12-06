@@ -1,13 +1,13 @@
 # HikeMate
 
-Discover hiking trails in the Western Ghats, check whether the next few days are good for a
+Discover hiking trails across India, from the Sahyadri forts to the Himalaya, check whether the next few days are good for a
 hike, and keep a log of every summit.
 
 ![HikeMate landing page](docs/screenshots/home.jpg)
 
 ## What it does
 
-- **Explore** 28 well-known treks with search, filters (difficulty, region, season, distance),
+- **Explore** 49 well-known treks in 12 states with search, filters (difficulty, state, season, distance),
   sorting, pagination and a list or map view. Filters live in the URL, so a search can be
   shared or bookmarked.
 - **Trail pages** have a real photo of the place, key numbers, a map, the live summit
@@ -111,7 +111,7 @@ More detail: [docs/SDLC.md](docs/SDLC.md) (how it was planned, built and tested)
 - Trail numbers (distance, gain, time) are **approximate**, taken from common trek
   descriptions, and every trail says so. Coordinates were checked against real elevation
   data.
-- The trails are a curated dataset of 28 treks. The Hiking Project API that once offered
+- The trails are a curated dataset of 49 treks. The Hiking Project API that once offered
   trail data was shut down in 2020.
 - The yearly goal is stored in the browser (localStorage), so it does not follow you to
   another device.

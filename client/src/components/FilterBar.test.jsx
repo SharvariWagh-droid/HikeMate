@@ -10,7 +10,7 @@ function setup(filters = noFilters) {
   render(
     <FilterBar
       filters={filters}
-      regions={['Nashik', 'Pune']}
+      states={['Maharashtra', 'Uttarakhand']}
       onChange={onChange}
       onClear={onClear}
     />,
@@ -24,7 +24,7 @@ describe('FilterBar', () => {
   it('waits until typing pauses before searching', () => {
     vi.useFakeTimers();
     const onChange = vi.fn();
-    render(<FilterBar filters={noFilters} regions={[]} onChange={onChange} onClear={vi.fn()} />);
+    render(<FilterBar filters={noFilters} states={[]} onChange={onChange} onClear={vi.fn()} />);
     const input = screen.getByLabelText('Search trails');
     fireEvent.change(input, { target: { value: 'kal' } });
     fireEvent.change(input, { target: { value: 'kalsubai ' } });
@@ -58,10 +58,10 @@ describe('FilterBar', () => {
     expect(screen.getByLabelText('Distance')).toHaveValue('10-15');
   });
 
-  it('filters by region and season', async () => {
+  it('filters by state and season', async () => {
     const { onChange, user } = setup();
-    await user.selectOptions(screen.getByLabelText('Region'), 'Nashik');
-    expect(onChange).toHaveBeenLastCalledWith({ region: 'Nashik' });
+    await user.selectOptions(screen.getByLabelText('State'), 'Uttarakhand');
+    expect(onChange).toHaveBeenLastCalledWith({ state: 'Uttarakhand' });
     await user.selectOptions(screen.getByLabelText('Best season'), 'Monsoon');
     expect(onChange).toHaveBeenLastCalledWith({ season: 'Monsoon' });
   });

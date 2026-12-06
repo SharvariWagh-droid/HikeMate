@@ -3,7 +3,7 @@ import { Clock, MapPin, Mountain, Star, TrendingUp } from 'lucide-react';
 import Badge from './ui/Badge.jsx';
 import { difficultyTone } from './ui/difficulty.js';
 import TrailPhoto from './TrailPhoto.jsx';
-import { formatHours, formatKm, formatMeters } from '../lib/format.js';
+import { formatDuration, formatKm, formatMeters } from '../lib/format.js';
 
 // Ridge colour per difficulty, for the fallback art.
 const ridgeColour = {
@@ -90,7 +90,7 @@ export default function TrailCard({ trail }) {
             <dt className="flex items-center gap-1 text-xs text-forest-600 dark:text-sand-400">
               <Clock className="h-3 w-3" aria-hidden="true" /> Time
             </dt>
-            <dd className="font-semibold">{formatHours(trail.durationHours)}</dd>
+            <dd className="font-semibold">{formatDuration(trail)}</dd>
           </div>
         </dl>
 

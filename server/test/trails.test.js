@@ -45,7 +45,7 @@ describe('trails API', () => {
 
   it('filters by difficulty list and distance range', async () => {
     const res = await request(app).get(
-      '/api/v1/trails?difficulty=Easy,Moderate&minKm=5&maxKm=10&limit=50',
+      '/api/v1/trails?difficulty=Easy,Moderate&minKm=5&maxKm=10&limit=100',
     );
     assert.equal(res.status, 200);
     const expected = dataset.filter(
@@ -58,10 +58,10 @@ describe('trails API', () => {
     }
   });
 
-  it('filters by region and season', async () => {
-    const res = await request(app).get('/api/v1/trails?region=Nashik&season=Winter&limit=50');
+  it('filters by state and season', async () => {
+    const res = await request(app).get('/api/v1/trails?state=Uttarakhand&season=Winter&limit=100');
     const expected = dataset.filter(
-      (t) => t.region === 'Nashik' && t.bestSeason.includes('Winter'),
+      (t) => t.state === 'Uttarakhand' && t.bestSeason.includes('Winter'),
     );
     assert.equal(res.body.pagination.total, expected.length);
     assert.ok(expected.length > 0);
@@ -76,7 +76,7 @@ describe('trails API', () => {
   });
 
   it('sorts by distance, longest first', async () => {
-    const res = await request(app).get('/api/v1/trails?sort=-distance&limit=50');
+    const res = await request(app).get('/api/v1/trails?sort=-distance&limit=100');
     const distances = res.body.data.map((t) => t.distanceKm);
     assert.deepEqual(
       distances,
@@ -112,9 +112,9 @@ describe('trails API', () => {
     assert.equal(res.body.error.code, 'NOT_FOUND');
   });
 
-  it('lists distinct regions in alphabetical order', async () => {
-    const res = await request(app).get('/api/v1/trails/regions');
-    const expected = [...new Set(dataset.map((t) => t.region))].sort();
+  it('lists distinct states in alphabetical order', async () => {
+    const res = await request(app).get('/api/v1/trails/states');
+    const expected = [...new Set(dataset.map((t) => t.state))].sort();
     assert.deepEqual(res.body.data, expected);
   });
 });

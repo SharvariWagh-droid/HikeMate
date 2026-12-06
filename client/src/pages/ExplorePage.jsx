@@ -9,7 +9,7 @@ import Skeleton from '../components/ui/Skeleton.jsx';
 import { controlClasses } from '../components/ui/Field.jsx';
 import { EmptyState, ErrorState } from '../components/ui/States.jsx';
 import Button from '../components/ui/Button.jsx';
-import { useRegions, useTrails } from '../hooks/useTrails.js';
+import { useStates, useTrails } from '../hooks/useTrails.js';
 
 const TrailMap = lazy(() => import('../components/TrailMap.jsx'));
 
@@ -22,7 +22,7 @@ function readFilters(params) {
   return {
     q: params.get('q') ?? '',
     difficulty: params.get('difficulty')?.split(',').filter(Boolean) ?? [],
-    region: params.get('region') ?? undefined,
+    state: params.get('state') ?? undefined,
     season: params.get('season') ?? undefined,
     minKm: number('minKm'),
     maxKm: number('maxKm'),
@@ -36,7 +36,7 @@ function writeFilters(filters) {
   const params = new URLSearchParams();
   if (filters.q) params.set('q', filters.q);
   if (filters.difficulty.length) params.set('difficulty', filters.difficulty.join(','));
-  if (filters.region) params.set('region', filters.region);
+  if (filters.state) params.set('state', filters.state);
   if (filters.season) params.set('season', filters.season);
   if (filters.minKm !== undefined) params.set('minKm', filters.minKm);
   if (filters.maxKm !== undefined) params.set('maxKm', filters.maxKm);
@@ -49,20 +49,20 @@ function writeFilters(filters) {
 export default function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const filters = readFilters(searchParams);
-  const { data: regions } = useRegions();
+  const { data: states } = useStates();
 
   const isMap = filters.view === 'map';
   // The map shows every match at once; the list is paginated.
   const { data, isPending, isError, error, refetch, isPlaceholderData } = useTrails({
     q: filters.q,
     difficulty: filters.difficulty,
-    region: filters.region,
+    state: filters.state,
     season: filters.season,
     minKm: filters.minKm,
     maxKm: filters.maxKm,
     sort: filters.sort,
     page: isMap ? 1 : filters.page,
-    limit: isMap ? 50 : PAGE_SIZE,
+    limit: isMap ? 100 : PAGE_SIZE,
   });
 
   // Any filter change goes back to page 1; changing only the page keeps the filters.
@@ -87,12 +87,12 @@ export default function ExplorePage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <h1 className="text-3xl font-semibold sm:text-4xl">Explore trails</h1>
       <p className="mt-2 text-forest-700 dark:text-sand-300">
-        Well-known treks across Maharashtra and the Western Ghats. Distances and heights are
+        Well-known treks across India, from the Sahyadri to the Himalaya. Distances and heights are
         approximate.
       </p>
 
       <div className="mt-6">
-        <FilterBar filters={filters} regions={regions} onChange={update} onClear={clearFilters} />
+        <FilterBar filters={filters} states={states} onChange={update} onClear={clearFilters} />
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">

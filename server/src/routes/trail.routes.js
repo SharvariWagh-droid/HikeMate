@@ -10,7 +10,7 @@ const router = Router();
 
 // Express 5 passes errors from async handlers to the error handler automatically.
 router.get('/', validate({ query: listTrailsQuery }), trails.list);
-router.get('/regions', trails.regions);
+router.get('/states', trails.states);
 router.get('/:idOrSlug', validate({ params: trailParams }), trails.getOne);
 router.get('/:idOrSlug/weather', validate({ params: trailParams }), trails.weather);
 

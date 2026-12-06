@@ -6,7 +6,7 @@ import { useTrails } from '../hooks/useTrails.js';
 
 // Every photo in HikeMate with its author and licence, as the licences require.
 export default function CreditsPage() {
-  const { data, isPending, isError, error, refetch } = useTrails({ sort: 'name', limit: 50 });
+  const { data, isPending, isError, error, refetch } = useTrails({ sort: 'name', limit: 100 });
   const trails = data?.data.filter((t) => t.photo?.src) ?? [];
 
   return (

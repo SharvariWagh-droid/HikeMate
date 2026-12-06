@@ -11,13 +11,13 @@ import { useTrail, useTrails, useTrailsBySlug } from '../hooks/useTrails.js';
 const HERO_TRAIL = 'rajgad';
 
 // Hand-picked classics shown on the landing page.
-const FEATURED = ['kalsubai', 'harishchandragad', 'rajmachi'];
+const FEATURED = ['kedarkantha', 'kalsubai', 'sandakphu'];
 
 const STEPS = [
   {
     icon: Compass,
     title: 'Discover a trail',
-    text: 'Search well-known treks across the Western Ghats by difficulty, distance, region and season.',
+    text: 'Search well-known treks across India by difficulty, distance, state and season.',
   },
   {
     icon: CloudSun,
@@ -54,13 +54,13 @@ function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-20 sm:px-6 sm:pb-36 sm:pt-28">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ember-400">
-          Western Ghats trail companion
+          Your trail companion across India
         </p>
         <h1 className="mt-4 max-w-2xl text-4xl font-semibold leading-tight sm:text-6xl">
           Find your trail. Pick the perfect day.
         </h1>
         <p className="mt-5 max-w-xl text-lg text-sand-200">
-          HikeMate helps you discover treks across Maharashtra and the Western Ghats, check if today
+          HikeMate helps you discover treks from the Sahyadri forts to the Himalaya, check if today
           is a good day to go, and keep a log of every summit.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -127,7 +127,8 @@ function HowItWorks() {
 
 function FeaturedTrails() {
   const results = useTrailsBySlug(FEATURED);
-  const failed = results.find((r) => r.isError);
+  // Only show the error when nothing loaded; a single missing trail is just left out.
+  const failed = results.every((r) => r.isError) ? results[0] : null;
   return (
     <section
       aria-labelledby="featured-heading"
@@ -140,7 +141,7 @@ function FeaturedTrails() {
               Featured trails
             </h2>
             <p className="mt-2 text-forest-700 dark:text-sand-300">
-              Three Sahyadri classics to start with.
+              From the Himalaya to the Sahyadri forts.
             </p>
           </div>
           <Link to="/explore" className={buttonClasses('ghost', 'md')}>
@@ -157,13 +158,11 @@ function FeaturedTrails() {
               />
             </div>
           ) : (
-            results.map((r, i) =>
-              r.data ? (
-                <TrailCard key={FEATURED[i]} trail={r.data} />
-              ) : (
-                <TrailCardSkeleton key={FEATURED[i]} />
-              ),
-            )
+            results.map((r, i) => {
+              if (r.data) return <TrailCard key={FEATURED[i]} trail={r.data} />;
+              if (r.isError) return null;
+              return <TrailCardSkeleton key={FEATURED[i]} />;
+            })
           )}
         </div>
       </div>

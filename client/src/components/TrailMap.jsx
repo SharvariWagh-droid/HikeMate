@@ -15,7 +15,8 @@ const pin = L.divIcon({
   popupAnchor: [0, -24],
 });
 
-const INDIA_WESTERN_GHATS = [16.5, 74.5];
+// Fallback centre; with several trails the map fits itself to their pins.
+const INDIA_CENTRE = [22.5, 79];
 
 export default function TrailMap({ trails, height = 'h-[480px]', zoom }) {
   const single = trails.length === 1;
@@ -29,8 +30,8 @@ export default function TrailMap({ trails, height = 'h-[480px]', zoom }) {
     >
       <MapContainer
         className="h-full w-full"
-        center={single ? [trails[0].location.lat, trails[0].location.lng] : INDIA_WESTERN_GHATS}
-        zoom={zoom ?? (single ? 12 : 6)}
+        center={single ? [trails[0].location.lat, trails[0].location.lng] : INDIA_CENTRE}
+        zoom={zoom ?? (single ? 12 : 5)}
         bounds={trails.length > 1 ? bounds : undefined}
         boundsOptions={{ padding: [40, 40] }}
         scrollWheelZoom={false}

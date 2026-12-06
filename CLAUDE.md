@@ -83,4 +83,8 @@ Error responses always look like `{ "error": { "code": "...", "message": "...", 
 Trail photos are real Wikimedia Commons photos, each checked by eye to show that place. Credits live in
 `server/src/data/trailPhotos.js`; files in `client/public/photos/{slug}-{640,1280,1920}.webp`.
 `server/test/photos.test.js` fails if a trail lacks a credited photo or its files.
+Trails cover India (49 treks, 12 states); Explore filters by `state` (`GET /api/v1/trails/states`).
+Multi-day treks carry `days`; `durationHours` is walking time. Pins that fail the elevation check are
+fixed with OpenStreetMap (Nominatim) coordinates; documented exceptions live in `CONFIRMED` in
+`server/scripts/checkElevation.js`.
 `e2e/a11y.spec.js` runs axe (WCAG 2.1 AA) on every public page in light and dark mode.

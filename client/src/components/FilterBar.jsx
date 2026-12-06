@@ -7,7 +7,7 @@ const selectClasses = `${controlClasses} !w-auto pr-8`;
 
 // Controlled by the Explore page: `filters` comes from the URL and every change is
 // reported through `onChange`, so filtered views can be bookmarked and shared.
-export default function FilterBar({ filters, regions = [], onChange, onClear }) {
+export default function FilterBar({ filters, states = [], onChange, onClear }) {
   const [text, setText] = useState(filters.q ?? '');
   const timer = useRef(null);
 
@@ -37,7 +37,7 @@ export default function FilterBar({ filters, regions = [], onChange, onClear }) 
   const active =
     Boolean(filters.q) ||
     (filters.difficulty?.length ?? 0) > 0 ||
-    Boolean(filters.region) ||
+    Boolean(filters.state) ||
     Boolean(filters.season) ||
     distanceValue !== '';
 
@@ -103,19 +103,19 @@ export default function FilterBar({ filters, regions = [], onChange, onClear }) 
           ))}
         </select>
 
-        <label className="sr-only" htmlFor="filter-region">
-          Region
+        <label className="sr-only" htmlFor="filter-state">
+          State
         </label>
         <select
-          id="filter-region"
+          id="filter-state"
           className={selectClasses}
-          value={filters.region ?? ''}
-          onChange={(e) => onChange({ region: e.target.value || undefined })}
+          value={filters.state ?? ''}
+          onChange={(e) => onChange({ state: e.target.value || undefined })}
         >
-          <option value="">All regions</option>
-          {regions.map((r) => (
-            <option key={r} value={r}>
-              {r}
+          <option value="">All states</option>
+          {states.map((s) => (
+            <option key={s} value={s}>
+              {s}
             </option>
           ))}
         </select>

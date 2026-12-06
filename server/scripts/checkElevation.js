@@ -12,6 +12,13 @@ const GRID_STEP_DEG = 0.005; // about 500 m
 // Open-Meteo's free tier limits requests per minute and counts each point, so we pace ourselves.
 const PAUSE_MS = 8000;
 
+// Places whose coordinates were confirmed with OpenStreetMap but where the ~90 m elevation
+// model reads low (a small lake in a steep cirque, a meadow on a slope). Reported, not flagged.
+const CONFIRMED = {
+  roopkund: 'lake in a steep cirque; position matches OpenStreetMap and Wikipedia',
+  kheerganga: 'hot-spring meadow on a slope; position matches OpenStreetMap',
+};
+
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function chunk(items, size) {
@@ -59,9 +66,15 @@ let flagged = 0;
 console.log(`Checking ${trails.length} trails (tolerance ±${TOLERANCE_M} m)\n`);
 for (const [i, trail] of trails.entries()) {
   const diff = Math.round(terrain[i] - trail.peakElevationM);
-  const ok = Math.abs(diff) <= TOLERANCE_M;
-  const line = `${ok ? 'OK  ' : 'FLAG'} ${trail.slug.padEnd(26)} listed ${String(trail.peakElevationM).padStart(4)} m, terrain ${String(Math.round(terrain[i])).padStart(4)} m (${diff >= 0 ? '+' : ''}${diff})`;
-  console.log(line);
+  const confirmed = CONFIRMED[trail.slug];
+  const ok = Math.abs(diff) <= TOLERANCE_M || Boolean(confirmed);
+  const line = `${Math.abs(diff) <= TOLERANCE_M ? 'OK  ' : ok ? 'NOTE' : 'FLAG'} ${trail.slug.padEnd(26)} listed ${String(trail.peakElevationM).padStart(4)} m, terrain ${String(Math.round(terrain[i])).padStart(4)} m (${diff >= 0 ? '+' : ''}${diff})`;
+  console.log(
+    confirmed && Math.abs(diff) > TOLERANCE_M
+      ? `${line}
+     ${confirmed}`
+      : line,
+  );
   if (!ok) {
     flagged++;
     await wait(PAUSE_MS);

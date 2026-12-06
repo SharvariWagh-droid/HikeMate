@@ -28,10 +28,10 @@ export function useTrailsBySlug(slugs) {
   });
 }
 
-export function useRegions() {
+export function useStates() {
   return useQuery({
-    queryKey: ['regions'],
-    queryFn: () => apiFetch('/trails/regions').then((r) => r.data),
+    queryKey: ['states'],
+    queryFn: () => apiFetch('/trails/states').then((r) => r.data),
     staleTime: Infinity,
   });
 }

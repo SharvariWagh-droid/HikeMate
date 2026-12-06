@@ -9,7 +9,7 @@ const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export async function listTrails({
   q,
   difficulty,
-  region,
+  state,
   season,
   minKm,
   maxKm,
@@ -23,7 +23,7 @@ export async function listTrails({
     filter.$or = [{ name: pattern }, { region: pattern }, { state: pattern }];
   }
   if (difficulty?.length) filter.difficulty = { $in: difficulty };
-  if (region) filter.region = region;
+  if (state) filter.state = state;
   if (season) filter.bestSeason = season;
   if (minKm !== undefined || maxKm !== undefined) {
     filter.distanceKm = {};
@@ -52,7 +52,7 @@ export async function getTrail(idOrSlug) {
   return trail;
 }
 
-export async function listRegions() {
-  const regions = await Trail.distinct('region');
-  return regions.sort();
+export async function listStates() {
+  const states = await Trail.distinct('state');
+  return states.sort();
 }

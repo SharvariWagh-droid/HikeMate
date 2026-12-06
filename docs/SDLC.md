@@ -5,7 +5,7 @@ iterative model: small phases, each ending with the same quality gate and a comm
 
 ## 1. Requirements
 
-**Problem.** Hikers in the Western Ghats piece together trail facts, weather and their own
+**Problem.** Hikers in India piece together trail facts, weather and their own
 records from many places. HikeMate puts them in one app.
 
 **Users.** Weekend hikers who want to (1) find a trail that suits them, (2) choose a good day
@@ -15,7 +15,7 @@ to go, and (3) keep a record of what they have done.
 
 | Area     | Requirement                                                                                     |
 | -------- | ----------------------------------------------------------------------------------------------- |
-| Explore  | Search, filter (difficulty, region, season, distance), sort, paginate, list or map              |
+| Explore  | Search, filter (difficulty, state, season, distance), sort, paginate, list or map               |
 | Trail    | Key stats, photo, map, live elevation, sunrise and sunset, 7-day hike-ability forecast, reviews |
 | Accounts | Google and email/password sign-in                                                               |
 | Logging  | Create, edit and delete hikes; wishlist; one review per trail                                   |
@@ -56,6 +56,7 @@ in 2020), so trail data is a curated dataset.
 | 6     | Hike logging, reviews, wishlist, dashboard, profile                             | `feat(client): hike logging …`  |
 | 7     | Real trail photos, accessibility and contrast pass, responsive checks           | `feat: real trail photos …`     |
 | 8     | Documentation, deployment configuration, final verification                     | `docs: …`                       |
+| 9     | Treks across India (49 in 12 states), state filter, multi-day treks, footer     | `feat: trails across India …`   |
 
 **Quality gate at the end of every phase:** lint, format check, all tests, production
 build, and a check in a real browser (Playwright) for blank pages and console errors.
@@ -84,6 +85,9 @@ Real issues caught by the process, which make good examples of why each check ex
 - **Elevation check:** comparing coordinates with real elevation data found 9 map pins in
   the wrong place, which were fixed, and 3 trails that could not be placed reliably, which
   were removed.
+- **Elevation check, again:** extending the dataset to all of India flagged 10 new pins.
+  They were corrected with OpenStreetMap place data; two are documented exceptions where
+  the elevation model is too coarse.
 - **Screenshot review:** dark mode never darkened the page background (a Tailwind `dark:`
   variant on `<html>` can never match). Fixed, and a test now checks the computed colour.
 - **axe scan:** white text on the orange accent buttons had 2.7:1 contrast, and small
