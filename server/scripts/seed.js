@@ -15,6 +15,6 @@ if (env.MONGODB_URI === 'memory') {
 await connectDb(env.MONGODB_URI);
 const result = await seedTrails();
 console.log(
-  `Seed complete: ${result.inserted} inserted, ${result.updated} updated, ${result.total} in dataset.`,
+  `Seed complete: ${result.inserted} inserted, ${result.existing} already present (refreshed), ${result.total} in dataset.`,
 );
 await disconnectDb();

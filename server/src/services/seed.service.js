@@ -12,5 +12,5 @@ export async function seedTrails(trails = trailDataset) {
     },
   }));
   const result = await Trail.bulkWrite(ops);
-  return { inserted: result.upsertedCount, updated: result.modifiedCount, total: trails.length };
+  return { inserted: result.upsertedCount, existing: result.matchedCount, total: trails.length };
 }
