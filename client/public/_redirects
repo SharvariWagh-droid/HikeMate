@@ -1,0 +1,2 @@
+# Netlify: send every path to the React app, which handles routing itself.
+/*  /index.html  200
