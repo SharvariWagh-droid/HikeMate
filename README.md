@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # HikeMate
 
 Discover hiking trails across India, from the Sahyadri forts to the Himalaya, check whether the next few days are good for a
@@ -125,3 +126,6 @@ Weather and elevation by [Open-Meteo](https://open-meteo.com/). Maps ©
 [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Trail photos by
 Wikimedia Commons contributors under open licences; each author and licence is listed on
 the trail page and on the in-app **Photo credits** page.
+=======
+# HikeMate
+>>>>>>> 44d8a9b90464e9ca45b0423d36608ab5b8d0b19c
