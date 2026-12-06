@@ -19,3 +19,12 @@ test('home page renders and reaches the API', async ({ page }) => {
   await page.screenshot({ path: 'test-results/phase0-home.png' });
   expect(errors).toEqual([]);
 });
+
+test('API docs render in the browser', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('http://localhost:4000/api/docs/');
+  await expect(page.getByRole('heading', { name: /HikeMate API/ })).toBeVisible();
+  await expect(page.getByText('/api/v1/hikes/stats')).toBeVisible();
+  await page.screenshot({ path: 'test-results/phase2-api-docs.png', fullPage: false });
+  expect(errors).toEqual([]);
+});

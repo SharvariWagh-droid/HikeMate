@@ -54,6 +54,7 @@ server/src/
   validators/   zod schemas for request input
   utils/        small shared helpers (AppError, logger)
   data/         curated trail dataset (approximate numbers)
+  docs/         hand-written OpenAPI spec (served at /api/docs); update it with every route change
 server/scripts/ seed and elevation-check scripts
 server/test/    one *.test.js per feature
 client/src/
@@ -64,5 +65,8 @@ client/src/
 e2e/            Playwright smoke tests
 docs/           SDLC, interview notes, deployment guide, screenshots
 ```
+
+Tests fake Firebase with `setTokenVerifier(fakeVerifier)` (see server/test/helpers.js).
+The yearly hiking goal is stored in the browser (localStorage), not in the API.
 
 Error responses always look like `{ "error": { "code": "...", "message": "...", "details"?: [...] } }`.
