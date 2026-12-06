@@ -53,7 +53,9 @@ export default function ReviewList({ slug, children }) {
                   <p className="font-semibold">
                     {review.userName}
                     {review.isMine && (
-                      <span className="ml-2 text-xs font-normal text-ember-600">(you)</span>
+                      <span className="ml-2 text-xs font-normal text-ember-700 dark:text-ember-400">
+                        (you)
+                      </span>
                     )}
                   </p>
                   <span className="text-xs text-forest-600 dark:text-sand-400">

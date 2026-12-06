@@ -22,7 +22,7 @@ export default class ErrorBoundary extends Component {
         role="alert"
         className="mx-auto flex max-w-lg flex-col items-center px-6 py-24 text-center"
       >
-        <Mountain className="mb-4 h-12 w-12 text-forest-500" aria-hidden="true" />
+        <Mountain className="mb-4 h-12 w-12 text-forest-600" aria-hidden="true" />
         <h1 className="text-3xl font-semibold">We slipped on the trail</h1>
         <p className="mt-3 text-forest-700 dark:text-sand-300">
           Something went wrong while showing this page. Reloading usually fixes it.

@@ -4,7 +4,9 @@
 // on the most common route. `location` is the summit / fort top, checked against the
 // Open-Meteo elevation API by `npm run check:elevation`.
 
-export const trails = [
+import { trailPhotos } from './trailPhotos.js';
+
+const trailData = [
   {
     slug: 'kalsubai',
     name: 'Kalsubai Peak',
@@ -551,3 +553,6 @@ export const trails = [
     highlights: ['Heart-shaped lake', 'Tea estates on the approach', 'Highest point in Wayanad'],
   },
 ];
+
+// Each trail with its photo and credit (see trailPhotos.js).
+export const trails = trailData.map((trail) => ({ ...trail, photo: trailPhotos[trail.slug] }));

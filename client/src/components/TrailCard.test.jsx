@@ -36,6 +36,17 @@ describe('TrailCard', () => {
     expect(screen.getByLabelText('Rated 4.5 out of 5')).toHaveTextContent('4.5(2)');
   });
 
+  it('shows the trail photo in three sizes, as decoration next to the heading', () => {
+    const photo = { src: '/photos/kalsubai', alt: 'View from the top of Kalsubai' };
+    const { container } = renderWithProviders(<TrailCard trail={{ ...trail, photo }} />);
+    const img = container.querySelector('img');
+    expect(img).toHaveAttribute('src', '/photos/kalsubai-1280.webp');
+    expect(img.getAttribute('srcset')).toContain('/photos/kalsubai-640.webp 640w');
+    expect(img.getAttribute('srcset')).toContain('/photos/kalsubai-1920.webp 1920w');
+    expect(img).toHaveAttribute('alt', '');
+    expect(img).toHaveAttribute('loading', 'lazy');
+  });
+
   it('says when a trail has no reviews yet', () => {
     renderWithProviders(<TrailCard trail={{ ...trail, ratingAvg: 0, ratingCount: 0 }} />);
     expect(screen.getByText('No reviews yet')).toBeInTheDocument();

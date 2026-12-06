@@ -19,6 +19,7 @@ import ForecastPanel from '../components/ForecastPanel.jsx';
 import ReviewForm from '../components/ReviewForm.jsx';
 import ReviewList from '../components/ReviewList.jsx';
 import TrailActions from '../components/TrailActions.jsx';
+import TrailPhoto, { PhotoCredit } from '../components/TrailPhoto.jsx';
 import StarRating from '../components/StarRating.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 import { useTrail } from '../hooks/useTrails.js';
@@ -41,7 +42,8 @@ function DetailSkeleton() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6" role="status" aria-label="Loading trail">
       <Skeleton className="h-5 w-32" />
-      <Skeleton className="mt-4 h-10 w-80 max-w-full" />
+      <Skeleton className="mt-4 aspect-[4/3] w-full rounded-3xl sm:aspect-[21/9]" />
+      <Skeleton className="mt-6 h-10 w-80 max-w-full" />
       <Skeleton className="mt-3 h-5 w-56" />
       <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-5">
         {Array.from({ length: 5 }, (_, i) => (
@@ -75,6 +77,23 @@ export default function TrailDetailPage() {
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All trails
       </Link>
+
+      {trail.photo?.src && (
+        <figure className="mt-4">
+          <TrailPhoto
+            photo={trail.photo}
+            eager
+            sizes="(min-width: 1152px) 1104px, 100vw"
+            className="aspect-[4/3] w-full rounded-3xl bg-sand-200 sm:aspect-[21/9] dark:bg-forest-800"
+          />
+          <figcaption>
+            <PhotoCredit
+              photo={trail.photo}
+              className="mt-2 text-right text-forest-600 dark:text-sand-400"
+            />
+          </figcaption>
+        </figure>
+      )}
 
       <header className="mt-4">
         <div className="flex flex-wrap items-center gap-2">
@@ -119,7 +138,7 @@ export default function TrailDetailPage() {
           <p className="mt-3 leading-relaxed text-forest-800 dark:text-sand-200">
             {trail.description}
           </p>
-          <h3 className="mt-6 font-sans text-sm font-semibold uppercase tracking-wider text-forest-500 dark:text-sand-400">
+          <h3 className="mt-6 font-sans text-sm font-semibold uppercase tracking-wider text-forest-600 dark:text-sand-400">
             Highlights
           </h3>
           <ul className="mt-3 space-y-2">

@@ -53,7 +53,10 @@ export default function TrailMap({ trails, height = 'h-[480px]', zoom }) {
                 {trail.difficulty} · {trail.distanceKm} km
               </p>
               {!single && (
-                <Link to={`/trails/${trail.slug}`} className="text-sm font-semibold text-ember-600">
+                <Link
+                  to={`/trails/${trail.slug}`}
+                  className="text-sm font-semibold text-ember-700 dark:text-ember-400"
+                >
                   View trail →
                 </Link>
               )}

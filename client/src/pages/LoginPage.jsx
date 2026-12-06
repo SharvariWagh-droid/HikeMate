@@ -112,7 +112,7 @@ export default function LoginPage() {
                 >
                   <GoogleIcon /> Continue with Google
                 </Button>
-                <div className="my-5 flex items-center gap-3 text-xs text-forest-500 dark:text-sand-400">
+                <div className="my-5 flex items-center gap-3 text-xs text-forest-600 dark:text-sand-400">
                   <span className="h-px flex-1 bg-sand-200 dark:bg-forest-700" /> or with email
                   <span className="h-px flex-1 bg-sand-200 dark:bg-forest-700" />
                 </div>
@@ -174,7 +174,7 @@ export default function LoginPage() {
                     New to HikeMate?{' '}
                     <button
                       type="button"
-                      className="font-semibold text-ember-600 underline"
+                      className="font-semibold text-ember-700 dark:text-ember-400 underline"
                       onClick={() => switchMode('signup')}
                     >
                       Create an account
@@ -185,7 +185,7 @@ export default function LoginPage() {
               {mode !== 'signin' && (
                 <button
                   type="button"
-                  className="font-semibold text-ember-600 underline"
+                  className="font-semibold text-ember-700 dark:text-ember-400 underline"
                   onClick={() => switchMode('signin')}
                 >
                   Back to sign in

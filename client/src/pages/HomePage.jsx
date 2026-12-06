@@ -4,7 +4,11 @@ import TrailCard, { TrailCardSkeleton } from '../components/TrailCard.jsx';
 import { ErrorState } from '../components/ui/States.jsx';
 import { buttonClasses } from '../components/ui/buttonStyles.js';
 import { useAuth } from '../context/AuthContext.jsx';
-import { useTrails, useTrailsBySlug } from '../hooks/useTrails.js';
+import TrailPhoto, { PhotoCredit } from '../components/TrailPhoto.jsx';
+import { useTrail, useTrails, useTrailsBySlug } from '../hooks/useTrails.js';
+
+// The trail whose photo fills the landing page hero.
+const HERO_TRAIL = 'rajgad';
 
 // Hand-picked classics shown on the landing page.
 const FEATURED = ['kalsubai', 'harishchandragad', 'rajmachi'];
@@ -30,33 +34,25 @@ const STEPS = [
 function Hero() {
   const { user } = useAuth();
   const { data } = useTrails({ limit: 1 });
+  const { data: heroTrail } = useTrail(HERO_TRAIL);
   return (
     <section className="relative overflow-hidden bg-forest-900 text-sand-50">
-      <svg
-        viewBox="0 0 1440 320"
-        preserveAspectRatio="none"
-        className="absolute inset-x-0 bottom-0 h-48 w-full sm:h-64"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 320 L0 210 L180 120 L330 190 L520 70 L700 170 L860 100 L1040 180 L1220 90 L1440 170 L1440 320 Z"
-          fill="#24553a"
+      {heroTrail?.photo?.src && (
+        <TrailPhoto
+          photo={heroTrail.photo}
+          alt=""
+          eager
+          sizes="100vw"
+          className="absolute inset-0 h-full w-full"
         />
-        <path
-          d="M0 320 L0 250 L240 180 L420 240 L640 160 L860 240 L1080 190 L1300 250 L1440 220 L1440 320 Z"
-          fill="#1f4430"
-        />
-        <path
-          d="M0 320 L0 290 L300 250 L560 290 L820 260 L1100 295 L1440 265 L1440 320 Z"
-          fill="#0c1d14"
-        />
-      </svg>
+      )}
+      {/* Darkens the photo so the white text keeps strong contrast. */}
       <div
-        className="absolute right-[12%] top-16 hidden h-20 w-20 rounded-full bg-ember-500/90 blur-[1px] sm:block"
+        className="absolute inset-0 bg-gradient-to-r from-forest-950/90 via-forest-950/65 to-forest-950/25"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-48 pt-20 sm:px-6 sm:pb-64 sm:pt-28">
+      <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-20 sm:px-6 sm:pb-36 sm:pt-28">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ember-400">
           Western Ghats trail companion
         </p>
@@ -88,6 +84,14 @@ function Hero() {
           </p>
         )}
       </div>
+      {heroTrail?.photo?.src && (
+        <div className="absolute bottom-3 right-4 max-w-[90%] text-right text-sand-200/90">
+          <Link to={`/trails/${heroTrail.slug}`} className="text-xs font-semibold hover:underline">
+            {heroTrail.name}
+          </Link>
+          <PhotoCredit photo={heroTrail.photo} />
+        </div>
+      )}
     </section>
   );
 }
@@ -108,7 +112,7 @@ function HowItWorks() {
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-forest-100 text-forest-700 dark:bg-forest-800 dark:text-forest-200">
                 <Icon className="h-6 w-6" aria-hidden="true" />
               </span>
-              <span className="font-display text-sm text-forest-500 dark:text-sand-400">
+              <span className="font-display text-sm text-forest-600 dark:text-sand-400">
                 Step {i + 1}
               </span>
             </div>

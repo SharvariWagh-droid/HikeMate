@@ -16,7 +16,7 @@ export default function Footer() {
           </p>
         </div>
         <nav aria-label="Footer" className="text-sm">
-          <h2 className="mb-2 font-sans text-xs font-semibold uppercase tracking-wider text-forest-500 dark:text-sand-400">
+          <h2 className="mb-2 font-sans text-xs font-semibold uppercase tracking-wider text-forest-600 dark:text-sand-400">
             HikeMate
           </h2>
           <ul className="space-y-1.5">
@@ -38,7 +38,7 @@ export default function Footer() {
           </ul>
         </nav>
         <div className="text-sm text-forest-700 dark:text-sand-300">
-          <h2 className="mb-2 font-sans text-xs font-semibold uppercase tracking-wider text-forest-500 dark:text-sand-400">
+          <h2 className="mb-2 font-sans text-xs font-semibold uppercase tracking-wider text-forest-600 dark:text-sand-400">
             Data
           </h2>
           <p>
@@ -60,7 +60,11 @@ export default function Footer() {
             >
               OpenStreetMap
             </a>{' '}
-            contributors.
+            contributors. Trail photos from Wikimedia Commons (
+            <Link to="/credits" className="underline">
+              photo credits
+            </Link>
+            ).
           </p>
           <p className="mt-2">
             Trail figures are approximate. Always check local conditions before you hike.

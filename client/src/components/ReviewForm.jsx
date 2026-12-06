@@ -75,7 +75,7 @@ export default function ReviewForm({ slug }) {
         <Link
           to="/login"
           state={{ from: pathname }}
-          className="font-semibold text-ember-600 underline"
+          className="font-semibold text-ember-700 dark:text-ember-400 underline"
         >
           Sign in
         </Link>{' '}

@@ -132,7 +132,10 @@ export default function ProfilePage() {
       <Card className="p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 className="text-xl font-semibold">Your stats</h2>
-          <Link to="/dashboard" className="text-sm font-semibold text-ember-600 underline">
+          <Link
+            to="/dashboard"
+            className="text-sm font-semibold text-ember-700 dark:text-ember-400 underline"
+          >
             Open dashboard
           </Link>
         </div>

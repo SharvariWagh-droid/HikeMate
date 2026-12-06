@@ -402,6 +402,19 @@ export const openApiSpec = {
           dataQuality: { type: 'string', enum: ['approximate', 'verified'] },
           ratingAvg: { type: 'number' },
           ratingCount: { type: 'integer' },
+          photo: {
+            type: 'object',
+            description:
+              'Openly licensed photo (Wikimedia Commons). Served as {src}-640.webp, -1280.webp and -1920.webp.',
+            properties: {
+              src: { type: 'string', example: '/photos/lohagad' },
+              alt: { type: 'string' },
+              author: { type: 'string' },
+              license: { type: 'string', example: 'CC BY-SA 4.0' },
+              licenseUrl: { type: 'string', format: 'uri' },
+              sourceUrl: { type: 'string', format: 'uri' },
+            },
+          },
         },
       },
       WeatherDay: {

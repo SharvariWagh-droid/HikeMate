@@ -145,7 +145,7 @@ export default function FilterBar({ filters, regions = [], onChange, onClear }) 
               clearTimeout(timer.current);
               onClear();
             }}
-            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium text-ember-600 hover:bg-ember-50 dark:hover:bg-forest-800"
+            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium text-ember-700 dark:text-ember-400 hover:bg-ember-50 dark:hover:bg-forest-800"
           >
             <X className="h-4 w-4" aria-hidden="true" /> Clear filters
           </button>

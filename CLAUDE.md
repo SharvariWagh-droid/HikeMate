@@ -79,3 +79,8 @@ Tests fake Firebase with `setTokenVerifier(fakeVerifier)` (see server/test/helpe
 The yearly hiking goal is stored in the browser (localStorage), not in the API.
 
 Error responses always look like `{ "error": { "code": "...", "message": "...", "details"?: [...] } }`.
+
+Trail photos are real Wikimedia Commons photos, each checked by eye to show that place. Credits live in
+`server/src/data/trailPhotos.js`; files in `client/public/photos/{slug}-{640,1280,1920}.webp`.
+`server/test/photos.test.js` fails if a trail lacks a credited photo or its files.
+`e2e/a11y.spec.js` runs axe (WCAG 2.1 AA) on every public page in light and dark mode.

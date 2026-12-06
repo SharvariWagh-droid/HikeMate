@@ -4,8 +4,9 @@ const base =
 
 const variants = {
   primary:
-    'bg-forest-700 text-sand-50 hover:bg-forest-800 dark:bg-forest-500 dark:hover:bg-forest-400 dark:text-forest-950',
-  accent: 'bg-ember-500 text-white hover:bg-ember-600',
+    'bg-forest-700 text-sand-50 hover:bg-forest-800 dark:bg-forest-400 dark:hover:bg-forest-300 dark:text-forest-950',
+  // Dark text on the bright orange keeps 6:1 contrast (white on it would be only 2.7:1).
+  accent: 'bg-ember-500 text-forest-950 hover:bg-ember-400',
   secondary:
     'border border-forest-200 bg-white text-forest-800 hover:bg-forest-50 dark:border-forest-700 dark:bg-forest-900 dark:text-sand-100 dark:hover:bg-forest-800',
   ghost: 'text-forest-700 hover:bg-forest-100 dark:text-sand-200 dark:hover:bg-forest-800',

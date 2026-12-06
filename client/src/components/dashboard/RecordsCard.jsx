@@ -73,7 +73,10 @@ export function BadgesCard({ badges }) {
             }`}
           >
             {badge.earned ? (
-              <Award className="mt-0.5 h-5 w-5 shrink-0 text-ember-600" aria-hidden="true" />
+              <Award
+                className="mt-0.5 h-5 w-5 shrink-0 text-ember-700 dark:text-ember-400"
+                aria-hidden="true"
+              />
             ) : (
               <Lock className="mt-0.5 h-5 w-5 shrink-0 text-forest-400" aria-hidden="true" />
             )}

@@ -23,6 +23,17 @@ const trailSchema = new mongoose.Schema(
     bestSeason: { type: [String], enum: SEASONS, default: [] },
     description: { type: String, required: true },
     highlights: { type: [String], default: [] },
+    // A real, openly licensed photo of the place (Wikimedia Commons). `src` is the path of the
+    // optimised copies the client serves: `${src}-640.webp`, `-1280.webp` and `-1920.webp`.
+    // Author, licence and source are stored because the licences require a credit.
+    photo: {
+      src: String,
+      alt: String,
+      author: String,
+      license: String,
+      licenseUrl: String,
+      sourceUrl: String,
+    },
     // Our numbers come from public trek guides, not surveys, so we say so.
     dataQuality: { type: String, enum: ['approximate', 'verified'], default: 'approximate' },
     // Denormalised from reviews so lists can sort by rating without a join.

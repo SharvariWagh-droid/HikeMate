@@ -49,7 +49,10 @@ function SignedInActions({ trail }) {
           aria-pressed={wishlist.saved}
         >
           {wishlist.saved ? (
-            <BookmarkCheck className="h-4 w-4 text-ember-600" aria-hidden="true" />
+            <BookmarkCheck
+              className="h-4 w-4 text-ember-700 dark:text-ember-400"
+              aria-hidden="true"
+            />
           ) : (
             <Bookmark className="h-4 w-4" aria-hidden="true" />
           )}

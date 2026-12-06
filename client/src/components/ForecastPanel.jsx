@@ -103,13 +103,13 @@ export default function ForecastPanel({ slug, peakElevationM }) {
           <dd className="font-semibold">{clock(today.sunrise)}</dd>
         </div>
         <div className="flex items-center gap-1.5">
-          <Sunset className="h-4 w-4 text-ember-600" aria-hidden="true" />
+          <Sunset className="h-4 w-4 text-ember-700 dark:text-ember-400" aria-hidden="true" />
           <dt>Sunset today</dt>
           <dd className="font-semibold">{clock(today.sunset)}</dd>
         </div>
         {data.elevationM !== null && (
           <div className="flex items-center gap-1.5">
-            <Mountain className="h-4 w-4 text-forest-500" aria-hidden="true" />
+            <Mountain className="h-4 w-4 text-forest-600" aria-hidden="true" />
             <dt>Live terrain elevation</dt>
             <dd className="font-semibold">
               {formatMeters(data.elevationM)}
