@@ -49,6 +49,11 @@ export default [
     },
   },
   {
+    // A context module exports its Provider and its hook together; that is the standard pattern.
+    files: ['client/src/context/**'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
     files: ['client/**/*.test.{js,jsx}', 'client/src/test/**'],
     languageOptions: {
       globals: {
@@ -61,6 +66,8 @@ export default [
         vi: 'readonly',
         beforeEach: 'readonly',
         afterEach: 'readonly',
+        beforeAll: 'readonly',
+        afterAll: 'readonly',
       },
     },
   },

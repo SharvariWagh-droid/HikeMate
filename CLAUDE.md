@@ -66,6 +66,12 @@ e2e/            Playwright smoke tests
 docs/           SDLC, interview notes, deployment guide, screenshots
 ```
 
+`MONGODB_URI=memory` stores its throwaway data in `%TEMP%/hikemate-memory-db`, emptied on every start
+(force-killed servers used to leave a 190 MB folder behind per run).
+
+Known audit finding: `@grpc/grpc-js` via Firestore inside the `firebase` package. We only import
+`firebase/app` and `firebase/auth`, so it is never bundled (checked in `client/dist`).
+
 Tests fake Firebase with `setTokenVerifier(fakeVerifier)` (see server/test/helpers.js).
 The yearly hiking goal is stored in the browser (localStorage), not in the API.
 

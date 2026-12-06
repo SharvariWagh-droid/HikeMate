@@ -7,7 +7,20 @@
       name="description"
       content="HikeMate helps you discover trails, check conditions before you go, and log your hikes."
     />
+    <meta name="theme-color" content="#1a3828" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>HikeMate</title>
+    <script>
+      // Apply the saved theme before the first paint so dark mode never flashes white.
+      try {
+        const saved = localStorage.getItem('hikemate-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark))
+          document.documentElement.classList.add('dark');
+      } catch {
+        /* localStorage can be blocked; the light theme is a safe default */
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

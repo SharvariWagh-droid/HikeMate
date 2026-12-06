@@ -1,24 +1,20 @@
-import { useEffect, useState } from 'react';
+import { lazy } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import Layout from './components/layout/Layout.jsx';
+import HomePage from './pages/HomePage.jsx';
 
-// Temporary shell for Phase 0: shows that the client builds and can reach the API.
-// Replaced by the real router and layout in Phase 4.
+// Pages other than the landing page load on demand, keeping the first download small.
+const LoginPage = lazy(() => import('./pages/LoginPage.jsx'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
+
 export default function App() {
-  const [apiStatus, setApiStatus] = useState('checking');
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then((body) => setApiStatus(body.status))
-      .catch(() => setApiStatus('unreachable'));
-  }, []);
-
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-stone-50 p-8">
-      <h1 className="text-4xl font-bold text-emerald-900">HikeMate</h1>
-      <p className="text-stone-600">Discover trails, check conditions, and log your hikes.</p>
-      <p className="text-sm text-stone-500">
-        API status: <span data-testid="api-status">{apiStatus}</span>
-      </p>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="login" element={<LoginPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
