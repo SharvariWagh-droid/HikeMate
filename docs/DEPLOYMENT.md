@@ -80,6 +80,13 @@ Settings for either:
 | Build command     | `npm run build`                       |
 | Publish directory | `dist` (Netlify; Vercel detects Vite) |
 
+The client imports forecast scoring from `shared/`, so on Vercel turn on **Root Directory →
+Include files outside the root directory in the Build Step**.
+
+Open-Meteo's free tier limits requests per IP address, and free hosts such as Render share
+IP addresses between many apps. When the API is refused, the browser fetches the forecast
+from Open-Meteo itself (see `client/src/lib/weather.js`).
+
 Environment variables (Vite embeds them at build time, so redeploy after changing them):
 
 | Variable                    | Value                                                 |

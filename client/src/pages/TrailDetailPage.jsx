@@ -176,7 +176,11 @@ export default function TrailDetailPage() {
           7-day forecast at the summit, scored for hiking.
         </p>
         <div className="mt-4">
-          <ForecastPanel slug={trail.slug} peakElevationM={trail.peakElevationM} />
+          <ForecastPanel
+            slug={trail.slug}
+            location={trail.location}
+            peakElevationM={trail.peakElevationM}
+          />
         </div>
       </section>
 

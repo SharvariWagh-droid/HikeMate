@@ -1,12 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api.js';
+import { getTrailWeather } from '../lib/weather.js';
 import { useAuth } from '../context/AuthContext.jsx';
 
 // 7-day forecast with hike-ability scores. The API caches it for 10 minutes, so we do too.
-export function useTrailWeather(slug) {
+export function useTrailWeather(slug, location) {
   return useQuery({
     queryKey: ['weather', slug],
-    queryFn: () => apiFetch(`/trails/${slug}/weather`).then((r) => r.data),
+    queryFn: () => getTrailWeather(slug, location),
     staleTime: 10 * 60_000,
   });
 }
