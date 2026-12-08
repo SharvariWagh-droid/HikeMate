@@ -17,7 +17,11 @@ const DAILY_FIELDS = [
 
 async function getJson(url) {
   const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
-  if (!res.ok) throw new Error(`Open-Meteo responded with ${res.status}`);
+  if (!res.ok) {
+    // Open-Meteo explains refusals (e.g. rate limits) in a JSON "reason" field.
+    const body = await res.text().catch(() => '');
+    throw new Error(`Open-Meteo responded with ${res.status}: ${body.slice(0, 200)}`);
+  }
   return res.json();
 }
 
