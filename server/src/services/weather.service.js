@@ -1,6 +1,7 @@
 import { fetchElevations, fetchForecast } from './openMeteo.js';
 import { pickBestDay, scoreDay } from './hikeability.js';
 import { AppError } from '../utils/AppError.js';
+import { logger } from '../utils/logger.js';
 
 const CACHE_TTL_MS = 10 * 60 * 1000;
 // In-memory cache keyed by trail id. Fine for one API instance; several instances would
@@ -43,6 +44,7 @@ export async function getTrailWeather(trail) {
     fetchElevations([trail.location]),
   ]);
   if (forecastResult.status === 'rejected') {
+    logger.warn({ err: forecastResult.reason, trail: trail.slug }, 'Open-Meteo forecast failed');
     throw new AppError(
       502,
       'WEATHER_UNAVAILABLE',

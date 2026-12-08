@@ -35,6 +35,7 @@ function mockFetch({ forecastOk = true, elevationOk = true } = {}) {
       ok,
       status: ok ? 200 : 503,
       json: async () => (isElevation ? { elevation: [1586] } : fakeForecast()),
+      text: async () => '{"error":true,"reason":"Service unavailable"}',
     };
   });
 }
