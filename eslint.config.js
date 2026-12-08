@@ -18,7 +18,7 @@ export default [
 
   // Server, scripts and tooling: plain Node.
   {
-    files: ['server/**/*.js', 'e2e/**/*.js', '*.config.js'],
+    files: ['server/**/*.js', 'shared/**/*.js', 'e2e/**/*.js', '*.config.js'],
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: 'module',

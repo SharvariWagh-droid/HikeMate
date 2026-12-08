@@ -20,8 +20,8 @@ const dayName = (date, options) => formatDate(`${date}T00:00:00Z`, options);
 // Sunrise/sunset come as local trail time "2026-12-08T06:55"; we show the HH:MM part.
 const clock = (isoLocal) => isoLocal.slice(11, 16);
 
-export default function ForecastPanel({ slug, peakElevationM }) {
-  const { data, isPending, isError, refetch, isFetching } = useTrailWeather(slug);
+export default function ForecastPanel({ slug, location, peakElevationM }) {
+  const { data, isPending, isError, refetch, isFetching } = useTrailWeather(slug, location);
 
   if (isPending) {
     return (

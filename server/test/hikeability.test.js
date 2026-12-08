@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { labelFor, pickBestDay, scoreDay } from '../src/services/hikeability.js';
+import { labelFor, pickBestDay, scoreDay } from '../../shared/hikeability.js';
 
 const calmDay = {
   precipProbability: 0,

@@ -58,6 +58,7 @@ server/src/
   utils/        small shared helpers (AppError, logger)
   data/         curated trail dataset (approximate numbers)
   docs/         hand-written OpenAPI spec (served at /api/docs); update it with every route change
+shared/         pure code used by both API and client (forecast scoring)
 server/scripts/ seed and elevation-check scripts
 server/test/    one *.test.js per feature
 client/src/
